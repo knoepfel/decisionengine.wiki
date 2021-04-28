@@ -28,6 +28,18 @@ Transform.describe(EnergyFromFood)
 
 ### `@supports_config` decorator
 
+The `@supports_config` decorator is used to specify (via a comma-separated list of `Parameter` objects) which parameters are supported by the module.  A `Parameter` object can be constructed through the call:
+
+```python
+Parameter(name       # name of parameter (str) as specified in the configuration dictionary
+          [,type]    # type that represents 'name', defaults to 'Unknown' if not provided or type(default) if default is provided
+          [,default] # default value if 'name' is not provided in the configuration 
+          [,comment] # string that describes the parameter
+         )
+```
+
+Note that specifying `@supports_config(...)` at this point is used *only* for parameter description (see the `describe` epilog below).  Eventually, it can be used to automatically provide the (potentially default) values for the module configuration.
+
 ### `@consumes` decorator
 
 ### `@produces` decorator
