@@ -12,6 +12,7 @@ from decisionengine.framework.modules.Transform import Parameter
 @Transform.produces(energy=Joules)
 class EnergyFromFood(Transform.Transform):
     def __init__(self, config):
+        super().__init__(config)
         self.metabolism = config.get('metabolism')
         self.verbosity = config.get('verbosity', 0)
 
@@ -41,6 +42,18 @@ Parameter(name       # name of parameter (str) as specified in the configuration
 Note that specifying `@supports_config(...)` at this point is used *only* for parameter description (see the `describe` epilog below).  Eventually, it can be used to automatically provide the (potentially default) values for the module configuration.
 
 ### `@consumes` decorator
+
+Products to be consumed are specified in a comma-separated list of keyword arguments to the `@consumes` decorator:
+
+```python
+@consumes(product_name1=product_type1,
+          product_name2=product_type2,
+          ...)
+```
+
+It is required that the specified `product_type` value aligns with the actual type that is consumed in the  `transform` method--a runtime error will be produced if there is a mismatch.  It is permissible (but not recommended) to specify typing.Any as the type, thus matching any type.
+
+In addition to declaring the consumed products to the framework, the `@consumes` decorator also introduces _product retrievers_ that are responsible for returning the correct product (with the correct type) to the `transform` method.  In the above code, the  `self.food` attribute is a product retriever that, when called, takes a datablock object (`self.food(data_block)`), thus returning the product consistent with the `@consumes(food=Apple)` declaration.
 
 ### `@produces` decorator
 
