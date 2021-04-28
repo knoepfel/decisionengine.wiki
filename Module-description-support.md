@@ -44,6 +44,16 @@ Note that specifying `@supports_config(...)` at this point is used *only* for pa
 
 ### `@produces` decorator
 
+Products to be produced are specified in a comma-separated list of keyword arguments to the `@produces` decorator:
+
+```python
+@produces(product_name1=product_type1,
+          product_name2=product_type2,
+          ...)
+```
+
+It is required that the specified `product_type` value aligns with the actual type that is produced in the  `transform` method--a runtime error will be produced if there is a mismatch.  It is permissible (but not recommended) to specify typing.Any as the type, thus matching any type.
+
 ### `describe` epilog
 
 By providing the `Transform.describe(...)` epilog, the module that contains the above code can be invoked as `__main__` with framework-provided program options:
